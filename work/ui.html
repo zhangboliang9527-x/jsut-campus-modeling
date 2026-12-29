@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>江苏理工学院 · 中吴校区 | 晴天总布局</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ee;color:#193a35;font:15px/1.6 "Microsoft YaHei",sans-serif}header,main,footer{width:min(94%,1460px);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #c9d3c9;padding:20px 0 18px;flex-wrap:wrap}
+small,b{font:600 12px/1.5 Consolas,monospace;letter-spacing:1.5px;color:#487369}h1{font-size:clamp(21px,2.1vw,32px);margin:2px 0 0}h2{font-size:21px;margin:0 0 8px}
+a{color:#176653;text-underline-offset:5px}button,a{cursor:pointer}button{background:#fff;color:#25463f;border:1px solid #cfd7cd;padding:8px 13px;font:inherit;border-radius:6px}button:hover{border-color:#165044}button.active{background:#143f35;color:white;border-color:#143f35}
+p{margin:0 0 16px;color:#4e625c}.grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:30px;margin:24px 0 40px}
+#stage{width:min(100%,calc((100vh - 175px) * 1.18919));min-width:min(100%,565px);margin:auto;aspect-ratio:44/37;position:relative;overflow:hidden;background:#143f35;border-radius:9px;touch-action:none;cursor:ew-resize;user-select:none;--cut:38%}
+.plane,.cover{position:absolute;inset:0;pointer-events:none;overflow:hidden}.plane{transform-origin:0 0;transition:transform .26s}.cover{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}#aerial{position:absolute;left:146.969697%;top:-4.054054%;width:90.909091%;transform-origin:0 0;transform:rotate(90deg)}#model{width:100%;display:block}
+#bar{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:#fff;box-shadow:0 0 6px #0007}
+#bar:before{position:absolute;content:'‹  ›';left:1px;top:50%;transform:translate(-50%,-50%);border-radius:60px;background:#fff;color:#173e35;width:43px;line-height:43px;text-align:center;white-space:pre;font-size:21px;font-weight:bold}
+.tag{position:absolute;top:14px;left:14px;color:white;background:#09271fda;border-radius:4px;padding:5px 10px;font-size:13px}.right{right:14px;left:auto}
+#compass{position:absolute;bottom:10px;right:13px;background:#0c2f28db;border-radius:6px;color:white;padding:4px 10px;font-size:13px}
+aside{padding:4px 0;font-size:14px}.set{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}aside section{border-top:1px solid #c9d3c9;padding-top:15px;margin-top:15px}aside strong{display:block;margin-bottom:9px}input{width:100%;accent-color:#246c57;cursor:ew-resize;margin:10px 0}label{display:flex;justify-content:space-between}
+#album{border-top:1px solid #c5d0c4;padding-top:23px}.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.shot{border:0;padding:0;text-align:left;overflow:hidden;box-shadow:0 1px 4px #13291916}.shot img{display:block;width:100%;aspect-ratio:1.6}.shot span{padding:11px 15px;display:block}.shot b{margin-right:14px}
+footer{font-size:13px;padding:24px 0 48px;color:#566861}dialog{background:#12241f;border:0;padding:0;max-width:97vw;max-height:97vh;color:white;border-radius:7px}dialog::backdrop{background:#00140fc9}dialog img{display:block;width:auto;max-width:96vw;max-height:81vh;object-fit:contain;margin:auto}dialog div{padding:9px 14px;display:flex;align-items:center;gap:10px}dialog span{flex:1}dialog button{padding:6px 9px}dialog a{color:white;font-size:13px}
+@media(max-width:955px){.grid{grid-template-columns:1fr;gap:14px}#stage{width:100%}header{padding:10px 0}.set{margin-bottom:10px}aside section{margin-top:8px;padding-top:10px}}@media(max-width:600px){.shots{grid-template-columns:1fr}button{padding:7px 9px}header{gap:6px}dialog div{font-size:12px;gap:6px}.grid{margin-top:14px}}
+</style>
+<header><div><small>JSUT &nbsp;/&nbsp; CHANGZHOU</small><h1>江苏理工学院 · 中吴校区</h1></div><a href="#album">查看 10 张晴天渲染图 ↓</a></header>
+<main><div class="grid"><div id="stage">
+<div class="plane"><img id="model" alt="模型正俯视" src="@@PLAN@@"></div>
+<div class="cover"><div class="plane"><img id="aerial" alt="171 号卫星截图" src="@@SAT@@"></div></div>
+<div id="bar"></div><span class="tag" id="tag1">卫星图</span><span class="tag right" id="tag2">模型</span><span id="compass">北 ↓</span>
+</div>
+<aside><h2>总图核对</h2><p>左右拖动图中白线，对照楼群、路口和岸线。北门在下，西门在右。</p>
+<label for="pct"><span>卫星图占比</span><output id="percent">38%</output></label><input id="pct" type="range" value="38" min="0" max="100">
+<div class="set" id="modes"><button data-cut="100">卫星图</button><button data-cut="50">各一半</button><button data-cut="0">模型</button></div>
+<section><strong>放大片区</strong><div id="areas" class="set"></div><p id="hint"></p></section>
+<section><strong>怎样判断位置</strong><p>优先对照路口、桥头和跑道。高楼屋顶会受拍摄角度影响，树冠下的小路和岸线也有估算。校外楼群仅供远景参考。</p></section>
+<section><strong>在 Blender 中查看</strong><p>相机 02 与本图同向，10 为北朝上。正俯视请设为 2640 × 2220。在集合 09 选中机位后，在视图区按 Ctrl ＋ 小键盘 0 切换。</p></section></aside></div>
+<section id="album"><h2>晴天图集</h2><p>点击查看大图。图下编号对应工程内的相机，可使用左右方向键切换。</p><div class="shots">@@SHOTS@@</div></section>
+</main><footer>总图采用所提供的 171 号卫星截图（Mapbox），并参考 172 至 186 号分区图与 135 号校园平面图。全校楼群按比例估排，楼高、立面、绿化及场地设施未经实测。<a href="#">返回对照图 ↑</a></footer>
+<dialog id="viewer"><img id="big" alt="渲染图"><div><span id="title"></span><a id="save" download>保存原图</a><button id="prev">上一张</button><button id="next">下一张</button><button id="closeBtn">关闭</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id), box=$('stage'), pct=$('pct'),dlg=$('viewer');
+const data=[['全校',660,555,1,'用北门、图书馆和两处运动场确认整体方向。'],['北门',486,925,2.8,'看北门与钢笔楼的相对位置，再沿林荫大道向上看。'],['图书馆',490,527,3.3,'看弧形主馆、圆形报告厅、草坪及桥头的位置。'],['湖区',467,367,2.4,'对照湖岸转弯处和体育馆一侧的楼群。'],['59 号楼',300,234,3.3,'对照半圆广场、两侧回翼和体育馆之间的道路。'],['西门',1060,474,2.4,'对照运动场、路口及沿东龙路斜向布置的楼群。'],['南苑',525,170,2.8,'对照运动场、球场、宿舍楼和体育馆。'],['宿舍区',469,757,1.8,'看主轴两侧的宿舍内院、食堂和停车区域。']];
+function cut(v){v=Math.min(100,Math.max(0,Math.round(v)));pct.value=v;$('percent').textContent=v+'%';box.style.setProperty('--cut',v+'%');$('tag1').hidden=v<13;$('tag2').hidden=v>87;$('bar').hidden=!v||v===100;document.querySelectorAll('[data-cut]').forEach(b=>b.classList.toggle('active',+b.dataset.cut===v))}
+function loc(e){let r=box.getBoundingClientRect();cut(100*(e.clientX-r.left)/r.width)}
+box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);loc(e)};box.onpointermove=e=>{if(box.hasPointerCapture(e.pointerId))loc(e)};pct.oninput=e=>cut(e.target.value);
+document.querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>cut(b.dataset.cut));
+data.forEach(([name,x,y,z,tip],i)=>{let b=document.createElement('button');b.textContent=name;$('areas').append(b);
+b.onclick=()=>{let tx=Math.min(0,Math.max(1-z,.5-z*x/1320)),ty=Math.min(0,Math.max(1-z,.5-z*y/1110));
+document.querySelectorAll('.plane').forEach(el=>el.style.transform='translate('+tx*100+'%,'+ty*100+'%) scale('+z+')');
+document.querySelectorAll('#areas button').forEach(el=>el.classList.toggle('active',el===b));$('hint').textContent=tip};if(!i)b.click()});
+let curr=0;const list=[...document.querySelectorAll('.shot')];
+function view(k){curr=(k+list.length)%list.length;let n=list[curr];$('title').textContent=n.dataset.name;$('big').src=n.firstChild.src;$('save').href=n.firstChild.src;$('save').download=n.dataset.name+'.jpg';if(!dlg.open)dlg.showModal()}
+list.forEach((n,i)=>n.onclick=()=>view(i));$('prev').onclick=()=>view(curr-1);$('next').onclick=()=>view(curr+1);$('closeBtn').onclick=()=>dlg.close();dlg.onkeydown=e=>{if(e.key==='ArrowRight')view(curr+1);if(e.key==='ArrowLeft')view(curr-1)};cut(38);
+</script></html>

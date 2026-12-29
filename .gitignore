@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.log
+*.db
+.env
+.env.*
+Thumbs.db
+.DS_Store
+work/jxl/reel/
+work/jxl/bundle*.js
+work/jxl/public-check/
+work/gh-cli/
